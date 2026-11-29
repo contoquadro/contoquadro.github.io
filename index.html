@@ -891,18 +891,21 @@ td:not(.num) > .hedge-stack > span{justify-content:flex-start;}
   .logo-title .mkz{height:min(13px, 2.7vw);}
   .subtitle{font-size:12px;margin-bottom:14px;}
 
-  /* Su schermi stretti ricerca e stato sync tornano su righe separate, impilate: non c'è
-     spazio per stare fianco a fianco come su desktop. */
-  .header-row{flex-direction:column;align-items:stretch;gap:10px;}
-  .sync-bar{justify-content:center;font-size:11.5px;}
+  /* Due righe: ricerca + Annulla affiancati, poi lo stato sync (largo 100%, va a capo da solo).
+     La ricerca parte da 0 e prende lo spazio che Annulla lascia libero. */
+  .header-row{align-items:stretch;gap:8px;margin-bottom:12px;}
+  .global-search-row{flex:1 1 0;min-width:0;max-width:none;}
+  #global-search{min-width:0;padding:8px 10px;font-size:13px;}
+  #btn-undo{flex:0 0 auto;white-space:nowrap;}
 
-  /* flex-basis:260px di .global-search-row è pensato per la larghezza nel layout orizzontale
-     desktop: con .header-row diventato verticale qui sopra, quello stesso 260px verrebbe
-     applicato all'altezza (asse principale ora è quello verticale), gonfiando la riga a 260px
-     di altezza con la casella di ricerca incollata al centro e due grosse fasce vuote sopra/sotto.
-     flex-basis:auto la fa tornare alta quanto il suo contenuto. */
-  .global-search-row{max-width:100%;flex-basis:auto;}
-  #global-search{padding:9px 12px;font-size:13px;}
+  /* Stato sync sempre su una riga: si nasconde "Collegato come" (basta il pallino verde) e
+     un'email lunga finisce con i puntini. Gli errori invece vanno a capo: si leggono interi. */
+  .sync-bar{flex:1 1 100%;min-width:0;flex-wrap:nowrap;justify-content:flex-start;gap:6px;font-size:11px;}
+  .sync-bar .sync-dot{flex:0 0 8px;}
+  .sync-bar .sync-prefix{display:none;}
+  #sync-status{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sync-bar .sync-dot.error + #sync-status{white-space:normal;}
+  .sync-bar .btn-small{flex:0 0 auto;padding:4px 8px;font-size:11px;white-space:nowrap;}
 
   /* Le tab diventano una striscia scorrevole orizzontalmente invece di andare
      a capo su più righe, più comodo da scorrere col dito che da leggere spezzato. */
@@ -916,7 +919,6 @@ td:not(.num) > .hedge-stack > span{justify-content:flex-start;}
   .tab-btn{white-space:nowrap;padding:8px 11px;font-size:12.5px;}
 
   .card{padding:14px 14px;}
-  h2{font-size:15px;}
 
   /* Ogni campo dei form occupa tutta la larghezza: più comodo da toccare ed
      evita colonne strette che sui form (Nuovo Record, Book, Account...) sono
@@ -930,14 +932,12 @@ td:not(.num) > .hedge-stack > span{justify-content:flex-start;}
   .tipo-record-group{flex-wrap:wrap;}
 
   .hero-stat{padding:16px 16px;flex-direction:column;align-items:flex-start;gap:12px;}
-  .hero-stat .value{font-size:26px;}
   .hero-stat-secondary{width:100%;justify-content:space-between;gap:10px;}
   .hero-mini{text-align:left;}
 
   .wallet-cards{grid-template-columns:repeat(auto-fill, minmax(130px, 1fr));gap:8px;}
 
   .profitti-stat-card{min-width:120px;padding:11px 14px;}
-  .profitti-stat-card .value{font-size:17px;}
 
   /* Le tabelle larghe (Elenco Record, Riepilogo Book, matrice) restano leggibili
      scorrendo con il dito in orizzontale dentro il proprio riquadro: qui non si
@@ -952,7 +952,6 @@ td:not(.num) > .hedge-stack > span{justify-content:flex-start;}
 @media(max-width:420px){
   .logo-title{font-size:min(19px, 4.6vw);}
   .logo-title .mkz{height:min(11px, 2.7vw);}
-  .hero-stat .value{font-size:22px;}
 }
 
 /* ==========================================================================
@@ -1257,7 +1256,7 @@ body.nav-collapsed .sidebar .tab-btn.nav-new.is-editing::after{display:none;}
   .mnav-btn[data-go] svg,.mnav-item[data-go] svg{stroke:var(--ic,currentColor);}
   .mnav-btn.active{color:var(--text);}
 }
-@media(max-width:820px){.mf-main{padding:16px;border-radius:12px;} .mf-side{padding:16px;} .mf-title{font-size:18px !important;}}
+@media(max-width:820px){.mf-main{padding:16px;border-radius:12px;} .mf-side{padding:16px;}}
 /* ---- Calcolatori ---- */
 .calc-tabs{max-width:460px;margin-bottom:16px;}
 .seg button:disabled{opacity:.45;cursor:not-allowed;}
@@ -1299,10 +1298,54 @@ body.nav-collapsed .sidebar .tab-btn.nav-new.is-editing::after{display:none;}
 .calc-reg{justify-content:flex-start;flex-wrap:wrap;gap:8px;}
 .calc-empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:13px;}
 @media(max-width:900px){.calc-cols{grid-template-columns:minmax(0,1fr);}}
-@media(max-width:820px){.calc-in input,.calc-fields input{font-size:16px;} .calc-big{font-size:30px;} .calc-table th,.calc-table td{padding:8px 4px;font-size:12px;} .grid.calc-out-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} .calc-out-stats .stat{padding:10px;}}
+@media(max-width:820px){.calc-in input,.calc-fields input{font-size:16px;} .calc-table th,.calc-table td{padding:8px 4px;font-size:12px;} .grid.calc-out-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} .calc-out-stats .stat{padding:10px;}}
 .fx .preview-box .grid{margin-bottom:12px;}
 .fx .preview-box .field{margin-bottom:0;}
 .fx .preview-box .warn-text,.fx .preview-box .btn-primary{margin-top:6px;}
+
+/* ==========================================================================
+   DIMENSIONI TESTO SU TELEFONO — in fondo al CSS apposta: a parità di selettore
+   vince l'ultima regola, quindi queste prevalgono sulle misure desktop qui sopra.
+   Scala: numero principale 20-22px, numeri secondari 15-16px, titoli 14-16px.
+   I campi di inserimento dei form restano come sono.
+   ========================================================================== */
+@media(max-width:820px){
+  /* riquadri in alto */
+  .top-kpi{gap:6px;}
+  .top-chip{padding:5px 8px;}
+  .top-chip .tc-lbl{font-size:9.5px;letter-spacing:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .top-chip .tc-val{font-size:13px;}
+
+  /* titoli */
+  .card h2,.paste-card h2,.pf-card h3{font-size:14px;}
+  .pf-head h2,.an-top h2,.mf-title{font-size:16px !important;}
+  .pf-sub,.pf-card-sub,.pf-kpi .pf-subline,.paste-hint,.mf-sub{font-size:12px;}
+  .btn-analizza-hero{font-size:14px;padding:11px 36px;}
+
+  /* numero principale della pagina */
+  .hero-stat .value,.pf-kpi .pf-big{font-size:21px;}
+  .hero-stat .hero-icon{font-size:26px;}
+  .calc-big{font-size:22px;}
+
+  /* numeri secondari */
+  .stat .value,.matrix-kpi b,.an-m-v{font-size:16px;}
+  .hero-mini-value,.profitti-stat-card .value,.mese-anno-stat .value,
+  .wallet-card .w-val,.calc-out-stats .stat .value,.pf-flow-total strong:last-child,
+  table.matrix.matrix-paypal-standalone td.paypal-standalone-cell{font-size:15px;}
+  .ritmo-headline,.idn-title{font-size:14px;}
+  .pb-book,.idn-card-head .acct-badge,.target-summary-text{font-size:13px;}
+  .pf-dl,.pf-flow-top,.pb-kv b,.idn-row{font-size:12.5px;}
+
+  /* spazi più stretti, in proporzione ai numeri */
+  .pf-kpi,.pf-card{padding:12px 14px;}
+  .pf-kpi .pf-big{margin:5px 0 3px;}
+  .matrix-kpi,.wallet-card{padding:9px 12px;}
+
+  /* tabelle */
+  table,table.an-tbl{font-size:11.5px;}
+  table.risultati td{padding:6px 9px;}
+  table.risultati thead th{padding:8px 9px;font-size:10px;}
+}
 </style>
 </head>
 <body>
@@ -2529,6 +2572,16 @@ body.nav-collapsed .sidebar .tab-btn.nav-new.is-editing::after{display:none;}
     dot.className = 'sync-dot' + (dotClass ? ' ' + dotClass : '');
     status.textContent = text;
   }
+  // "Collegato come" sta in uno span a parte perché su telefono il CSS lo nasconde.
+  function sbSetConnectedStatus(){
+    sbSetStatus(sbSession.email, 'online');
+    const status = document.getElementById('sync-status');
+    if(!status) return;
+    const prefix = document.createElement('span');
+    prefix.className = 'sync-prefix';
+    prefix.textContent = 'Collegato come ';
+    status.prepend(prefix);
+  }
   function sbUpdateBar(){
     const loginBtn = document.getElementById('btn-sync-login');
     const nowBtn = document.getElementById('btn-sync-now');
@@ -2538,7 +2591,7 @@ body.nav-collapsed .sidebar .tab-btn.nav-new.is-editing::after{display:none;}
       loginBtn.classList.add('hidden');
       nowBtn.classList.remove('hidden');
       logoutBtn.classList.remove('hidden');
-      sbSetStatus('Collegato come ' + sbSession.email, 'online');
+      sbSetConnectedStatus();
     } else {
       loginBtn.classList.remove('hidden');
       nowBtn.classList.add('hidden');
@@ -2646,7 +2699,7 @@ body.nav-collapsed .sidebar .tab-btn.nav-new.is-editing::after{display:none;}
       body: JSON.stringify(body)
     });
     if(!res.ok){ sbSetStatus('Errore di sincronizzazione', 'error'); throw new Error('HTTP ' + res.status); }
-    sbSetStatus('Collegato come ' + sbSession.email, 'online');
+    sbSetConnectedStatus();
     lastPushOkAt = Date.now();
     save(LS_LAST_PUSH_OK, lastPushOkAt);
   }
